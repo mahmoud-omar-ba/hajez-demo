@@ -1,0 +1,76 @@
+"Case ID","Flow","Type","Title","Precondition","Steps","Expected result","Result"
+"UAT-101","1 - Intake","Happy path","Book an appointment for an existing patient","The demo is open on v3/intake.html.","1. Search for a patient.
+2. Choose the first result.
+3. Choose the service line and the appointment type.
+4. Write the reason for the visit.
+5. Press Review the booking.
+6. Confirm the booking checks.
+7. Send the booking.","A confirmation shows a booking number in the form BKG-26-nnnn and the booking appears at the top of the list.","Not run"
+"UAT-102","1 - Intake","Negative","The reason cannot be left empty","A patient has been chosen and the form is open.","1. Leave the reason empty.
+2. Press Review the booking.","The reason field is marked in red and the review step does not open.","Not run"
+"UAT-103","1 - Intake","Negative","The booking checks must be confirmed","A service line that needs a referral is chosen.","1. Fill in the reason.
+2. Press Review without confirming the checks.","A warning explains that the booking checks must be confirmed and the booking is not sent.","Not run"
+"UAT-104","1 - Intake","Happy path","Register a patient who is not in the dataset","The intake screen is open.","1. Search for a name that does not exist.
+2. Press Register a new patient.
+3. Fill in the fields.
+4. Save.","The new patient is selected with a patient reference in the form PT-nnnn and the booking can continue.","Not run"
+"UAT-105","1 - Intake","Boundary","A same-day booking needs a reason","The form is open with a patient chosen.","1. Choose Same day.
+2. Leave the reason empty.
+3. Press Review.","The booking is held and the screen asks for a written reason for the same-day priority.","Not run"
+"UAT-106","2 - Bookings","Happy path","Filter the booking list by status","The booking list is open.","1. Choose a status in the Status filter.
+2. Read the list and the counts.","Only bookings with that status are listed and the counts change to match.","Not run"
+"UAT-107","2 - Bookings","Happy path","Search by patient reference","The booking list is open.","1. Type a patient reference (PT-nnnn) in the search box.","Only that patient's bookings are listed.","Not run"
+"UAT-108","2 - Bookings","Negative","An empty result is explained","The booking list is open.","1. Type a string that matches nothing.","An empty state says nothing matched and offers to clear the filters.","Not run"
+"UAT-109","2 - Bookings","Permission","A referring clinic sees only their own bookings","The booking list is open.","1. Switch the user to the referring clinic in the header.
+2. Read the list.","Only that clinic's bookings are listed and the status actions are not offered.","Not run"
+"UAT-110","2 - Bookings","Permission","A care navigator cannot confirm a booking","The booking list is open.","1. Switch to a care navigator.
+2. Open a held slot.","The confirm action is not offered; the screen says which role may take it.","Not run"
+"UAT-111","2 - Bookings","Happy path","Confirm a held slot","Signed in as a booking officer, a booking is at Slot held.","1. Open the booking.
+2. Press Confirm the booking.","The status becomes Confirmed, the audit trail gains an entry with the officer's name and the time, and the list shows the new status.","Not run"
+"UAT-112","2 - Bookings","Happy path","Record attendance","A booking is at Confirmed.","1. Press Record attendance.","The status becomes Attended and the outcome screen becomes reachable.","Not run"
+"UAT-113","2 - Bookings","Negative","A cancellation needs a reason","A booking that is not yet closed is open.","1. Press Cancel.
+2. Leave the reason empty.
+3. Confirm.","The cancellation is refused and the dialog asks for a reason.","Not run"
+"UAT-114","2 - Bookings","Happy path","Cancel a booking","A booking that is not yet closed is open.","1. Press Cancel.
+2. Type a reason.
+3. Confirm.","The status becomes Cancelled, the reason is in the audit trail, and the slot returns to the clinic.","Not run"
+"UAT-115","2 - Bookings","Boundary","Overdue bookings are marked","The booking list is open.","1. Look at the target column for a booking created more than three days ago and still open.","The row shows the target as overdue and the over-target count includes it.","Not run"
+"UAT-116","3 - Visit","Happy path","The visit panel shows what happened","An attended booking is open.","1. Open the visit screen.
+2. Read the visit panel.","The panel lists the slot, the confirmation, any access need, attendance, and whether the outcome has been sent.","Not run"
+"UAT-117","3 - Visit","Happy path","Earlier visits for the same patient","A patient with more than one booking is open.","1. Read the previous visits table.","Every earlier booking for that patient is listed with its date, service line and outcome status.","Not run"
+"UAT-118","4 - Outcome","Happy path","Draft and issue an outcome","An attended booking is open on the outcome screen.","1. Write the outcome text.
+2. Press Save draft.
+3. Press Issue outcome.
+4. Tick the attestation.
+5. Press Issue and close.","The outcome is issued, the booking becomes Closed, and the signature block shows the navigator and the time.","Not run"
+"UAT-119","4 - Outcome","Negative","An outcome cannot be issued without the outcome text","The outcome screen is open for a draft.","1. Clear the outcome text.
+2. Press Issue outcome.","The dialog does not open; the field is marked in red with an explanation.","Not run"
+"UAT-120","4 - Outcome","Negative","The attestation is required","The screen is open with the outcome text written.","1. Press Issue outcome.
+2. Do not tick the attestation.
+3. Press Issue and close.","The issue is refused and a message explains that the attestation must be ticked.","Not run"
+"UAT-121","4 - Outcome","Happy path","A closed booking is read-only","A closed booking is open.","1. Try to change the outcome text.","The text cannot be edited; the only action offered is to add a follow-up note.","Not run"
+"UAT-122","4 - Outcome","Happy path","Add a follow-up note","A closed booking is open.","1. Press Add a follow-up note.
+2. Write a note.
+3. Save.","The note appears under the outcome with the navigator's name and the time, and the outcome text is unchanged.","Not run"
+"UAT-123","4 - Outcome","Happy path","An escalation records who was told","A draft outcome is open.","1. Tick Escalation.
+2. Leave the person told empty.
+3. Press Issue outcome.","The issue is refused; the screen asks for the person told and the method.","Not run"
+"UAT-124","5 - Data","Happy path","Reset the demo","The demo has been used and something has been created.","1. Press Reset in the header and confirm.","The seeded dataset returns, the created booking is gone, and the counts match the seed.","Not run"
+"UAT-125","5 - Data","Happy path","Work survives a reload","A booking has been created or an outcome issued.","1. Reload the page.","The change is still there and the audit trail still shows it.","Not run"
+"UAT-126","5 - Data","Boundary","The demo clock is fixed","The demo is open.","1. Read the clock in the header.
+2. Compare the targets on the list with it.","The clock reads the seeded time, so targets and overdue counts read the same on every machine.","Not run"
+"UAT-127","6 - Package","Happy path","The three versions open from their own folders","The package folder is open in a file browser.","1. Open v1/index.html.
+2. Open v2/index.html.
+3. Open v3/index.html.","Each version opens on its own home page with its own version chip and links to the other two.","Not run"
+"UAT-128","6 - Package","Happy path","v1 is static","v1/index.html is open.","1. Open the intake screen.
+2. Fill in the form.
+3. Press the send button.","Nothing is saved and no validation runs; the page explains that version 1 shows the shape only.","Not run"
+"UAT-129","6 - Package","Happy path","v2 validates but does not save","v2/index.html is open.","1. Try to continue with an empty reason.
+2. Reload after a successful step.","Validation blocks the empty reason, and after a reload nothing entered is kept.","Not run"
+"UAT-130","6 - Package","Happy path","The changelogs explain each version","The package folder is open.","1. Open v1/CHANGELOG.md, v2/CHANGELOG.md and v3/CHANGELOG.md.","Each states what that version contains, what changed from the one before, and what is still missing.","Not run"
+"UAT-131","6 - Package","Happy path","The dataset opens in SQLite","A terminal with sqlite3 is available.","1. Run sqlite3 demo.db < data/hajez_seed.sql.
+2. Run SELECT COUNT(*) FROM orders; and SELECT COUNT(*) FROM reports;.","The seed loads without a foreign-key error and the counts match the row-count block on the v3 home page.","Not run"
+"UAT-132","6 - Package","Happy path","The worklist view returns rows","The seed has been loaded.","1. Run SELECT patient_name, booking_status, service_line FROM v_worklist LIMIT 5;.","Five rows return, each with a patient, a status and a service line.","Not run"
+"UAT-133","6 - Package","Boundary","The UAT pack matches these cases","uat/uat.html is open.","1. Compare the case identifiers with this document.","Every case here appears once in the pack and the Result column reads Not run.","Not run"
+"UAT-134","7 - Access","Permission","The administrator cannot close an outcome","Switch the user to the platform administrator.","1. Open a draft outcome.","The issue action is not offered; the screen explains that only a care navigator may close.","Not run"
+"UAT-135","7 - Access","Permission","The patient's clinic sees the outcome","Switch the user to the referring clinic of a closed booking.","1. Open the outcome.","The outcome is readable and no editing action is offered.","Not run"
